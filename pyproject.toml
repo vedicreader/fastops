@@ -27,16 +27,24 @@ dependencies = [
 Repository = "https://github.com/Karthik777/fastops"
 Documentation = "https://Karthik777.github.io/fastops/"
 
-[project.entry-points.nbdev]
-fastops = "fastops._modidx:d"
 
+[project.entry-points.fastship]
+fastops = "fastops._modidx:d"
 [dependency-groups]
 dev = [
-    "nbdev>=2.3.0",
+    "fastship>=0.1.56; python_version >= '3.11'",
     "pytest>=8.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["fastops"]
 
-[tool.nbdev]
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "fastops"
+site-url = "https://Karthik777.github.io/fastops"
+description = "End-to-end developer operations toolkit: Docker, VPS, DNS, Caddy, and CI/CD from Python"
+open-graph = true
+twitter-card = true
+toc = true
